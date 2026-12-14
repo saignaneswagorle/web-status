@@ -1,31 +1,82 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: saignaneswagorle
+repo: web-status
+
+# Down/up alerts go to Slack through the repository secrets
+# NOTIFICATION_SLACK=true and NOTIFICATION_SLACK_WEBHOOK_URL.
+# The monthly SSL report (scripts/ssl_report.py) reads the https:// URLs below.
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: parentvaccinetalk.org
+    url: https://parentvaccinetalk.org
+  - name: hpvcommunicationtraining.org
+    url: https://hpvcommunicationtraining.org
+  - name: healthycommunicationpractice.org
+    url: https://healthycommunicationpractice.org
+  - name: edudawgsvsedugators.com
+    url: https://edudawgsvsedugators.com
+  - name: edugatorsvsedudawgs.com
+    url: https://edugatorsvsedudawgs.com
+  - name: mytoolsforfamilies.org
+    url: https://mytoolsforfamilies.org
+  - name: ufedpolicy.org
+    url: https://ufedpolicy.org
+  - name: wordchomp.org
+    url: https://wordchomp.org
+  - name: fl-aitaskforce.org
+    url: https://fl-aitaskforce.org
+  - name: cseveryone.org
+    url: https://cseveryone.org
+  - name: thesunshineportal.org
+    url: https://thesunshineportal.org
+  - name: happybirthdayjamespatterson.com
+    url: https://happybirthdayjamespatterson.com
+  - name: timeforcs.org
+    url: https://timeforcs.org
+  - name: csflorida.org
+    url: https://csflorida.org
+  - name: cseveryonecenter.org
+    url: https://cseveryonecenter.org
+  - name: ufedleadership.org
+    url: https://ufedleadership.org
+  - name: cstactics.org
+    url: https://cstactics.org
+  - name: projectreachyouth.org
+    url: https://projectreachyouth.org
+  - name: udl4ai.org
+    url: https://udl4ai.org
+  - name: futureedugator.org
+    url: https://futureedugator.org
+  - name: ufprimeonline.org
+    url: https://ufprimeonline.org
+  - name: futureeducator.org
+    url: https://futureeducator.org
+  - name: comebacktocollege.org
+    url: http://comebacktocollege.org
+  - name: ufliteracy.org
+    url: https://ufliteracy.org
+  - name: akwaabafreedomschool.com
+    url: https://akwaabafreedomschool.com
+  - name: trialwisetalk.org
+    url: https://trialwisetalk.org
+  - name: ufearlychildhood.org
+    url: https://ufearlychildhood.org
+  - name: improvecancerptreferrals.org
+    url: https://improvecancerptreferrals.org
+  - name: ufknowledgebase.org
+    url: https://ufknowledgebase.org
+  - name: floridadlresearch.org
+    url: https://floridadlresearch.org
+  - name: 3rsofearlylearning.org
+    url: https://3rsofearlylearning.org
+  - name: ufparenting.com
+    url: https://ufparenting.com
+  - name: cs-tactics.org
+    url: https://cs-tactics.org
+  - name: education.ufl.edu
+    url: https://education.ufl.edu
+  - name: cna.thesunshineportal.org
+    url: https://cna.thesunshineportal.org
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
-  navbar:
-    - title: Status
-      href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+  baseUrl: /web-status
+  name: Site Status

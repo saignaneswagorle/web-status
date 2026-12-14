@@ -1,0 +1,18 @@
+name: Monthly SSL Report
+
+on:
+  schedule:
+    - cron: "17 14 1 * *" # 1st of each month, 14:17 UTC (~9:17 AM EST / 10:17 AM EDT); off the hour, when GitHub drops fewer scheduled runs
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/ssl_report.py
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.NOTIFICATION_SLACK_WEBHOOK_URL }}
