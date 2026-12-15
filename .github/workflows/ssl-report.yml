@@ -5,6 +5,11 @@ on:
     - cron: "0 10 1,15 * *" # 10 AM Eastern on the 1st and 15th
       timezone: "America/New_York"
   workflow_dispatch: # allows a manual run from the Actions tab
+    inputs:
+      preview:
+        description: "Preview only: print the message in the log, don't post to Slack"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,4 +21,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/ssl_report.py
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.NOTIFICATION_SLACK_WEBHOOK_URL }}
+          SLACK_WEBHOOK_URL: ${{ inputs.preview != true && secrets.NOTIFICATION_SLACK_WEBHOOK_URL || '' }}

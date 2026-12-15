@@ -6,16 +6,10 @@ repo: web-status
 # The SSL report (1st and 15th) (scripts/ssl_report.py) reads the https:// URLs below.
 
 sites:
-  - name: parentvaccinetalk.org
-    url: https://parentvaccinetalk.org
   - name: hpvcommunicationtraining.org
     url: https://hpvcommunicationtraining.org
   - name: healthycommunicationpractice.org
     url: https://healthycommunicationpractice.org
-  - name: edudawgsvsedugators.com
-    url: https://edudawgsvsedugators.com
-  - name: edugatorsvsedudawgs.com
-    url: https://edugatorsvsedudawgs.com
   - name: mytoolsforfamilies.org
     url: https://mytoolsforfamilies.org
   - name: ufedpolicy.org
@@ -32,26 +26,16 @@ sites:
     url: https://happybirthdayjamespatterson.com
   - name: timeforcs.org
     url: https://timeforcs.org
-  - name: csflorida.org
-    url: https://csflorida.org
   - name: cseveryonecenter.org
     url: https://cseveryonecenter.org
   - name: ufedleadership.org
     url: https://ufedleadership.org
   - name: cstactics.org
     url: https://cstactics.org
-  - name: projectreachyouth.org
-    url: https://projectreachyouth.org
-  - name: udl4ai.org
-    url: https://udl4ai.org
   - name: futureedugator.org
     url: https://futureedugator.org
   - name: ufprimeonline.org
     url: https://ufprimeonline.org
-  - name: futureeducator.org
-    url: https://futureeducator.org
-  - name: comebacktocollege.org
-    url: http://comebacktocollege.org
   - name: ufliteracy.org
     url: https://ufliteracy.org
   - name: akwaabafreedomschool.com
@@ -76,6 +60,25 @@ sites:
     url: https://education.ufl.edu
   - name: cna.thesunshineportal.org
     url: https://cna.thesunshineportal.org
+
+# Paused (not monitored, not in the SSL report). To resume, uncomment a site
+# and move it back under sites:
+# - name: parentvaccinetalk.org
+#   url: https://parentvaccinetalk.org
+# - name: edudawgsvsedugators.com
+#   url: https://edudawgsvsedugators.com
+# - name: edugatorsvsedudawgs.com
+#   url: https://edugatorsvsedudawgs.com
+# - name: csflorida.org
+#   url: https://csflorida.org
+# - name: projectreachyouth.org
+#   url: https://projectreachyouth.org
+# - name: udl4ai.org
+#   url: https://udl4ai.org
+# - name: futureeducator.org
+#   url: https://futureeducator.org
+# - name: comebacktocollege.org
+#   url: http://comebacktocollege.org
 
 status-website:
   baseUrl: /web-status
