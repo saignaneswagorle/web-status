@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Monthly SSL report.
+"""SSL report (runs on the 1st and 15th of each month).
 
 Checks the certificate of every https:// site in .upptimerc.yml and posts one
-Slack message listing the certificates that expire this month (or already have).
+Slack message listing the certificates that expire within the next 30 days
+(or already have).
 Without SLACK_WEBHOOK_URL set, it only prints the message.
 """
 import datetime as dt
@@ -39,22 +40,21 @@ def expiry(host, port=443):
     return dt.datetime.strptime(" ".join(m.group(1).split()), "%b %d %H:%M:%S %Y %Z").date()
 
 
-def build_message(results, today):
+def build_message(results, today, window_days=30):
     """results: {host: expiry date or None}"""
-    next_month = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
-    month = today.strftime("%B %Y")
-    due = sorted((d, h) for h, d in results.items() if d and d < next_month)
+    cutoff = today + dt.timedelta(days=window_days)
+    due = sorted((d, h) for h, d in results.items() if d and d <= cutoff)
     unreadable = sorted(h for h, d in results.items() if d is None)
 
     if due:
-        lines = [f":warning: SSL certificates expiring in {month} ({len(due)}):"]
+        lines = [f":warning: SSL certificates expiring in the next {window_days} days ({len(due)}):"]
         for d, h in due:
             days = (d - today).days
             when = (f"expired {-days} days ago" if days < 0
                     else "expires today" if days == 0 else f"{days} days left")
             lines.append(f"• {h}: {d.strftime('%b')} {d.day}, {d.year} ({when})")
     else:
-        lines = [f":white_check_mark: No SSL certificates expiring in {month}."]
+        lines = [f":white_check_mark: No SSL certificates expiring in the next {window_days} days."]
     if unreadable:
         lines.append(f"Could not read certificate: {', '.join(unreadable)}")
     return "\n".join(lines)

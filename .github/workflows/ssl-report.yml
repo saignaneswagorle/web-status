@@ -1,8 +1,8 @@
-name: Monthly SSL Report
+name: SSL Report
 
 on:
   schedule:
-    - cron: "17 14 1 * *" # 1st of each month, 14:17 UTC (~9:17 AM EST / 10:17 AM EDT); off the hour, when GitHub drops fewer scheduled runs
+    - cron: "17 14 1,15 * *" # 1st and 15th of each month, 14:17 UTC (~9:17 AM EST / 10:17 AM EDT); off the hour, when GitHub drops fewer scheduled runs
   workflow_dispatch: # allows a manual run from the Actions tab
 
 permissions:

@@ -3,7 +3,7 @@ repo: web-status
 
 # Down/up alerts go to Slack through the repository secrets
 # NOTIFICATION_SLACK=true and NOTIFICATION_SLACK_WEBHOOK_URL.
-# The monthly SSL report (scripts/ssl_report.py) reads the https:// URLs below.
+# The SSL report (1st and 15th) (scripts/ssl_report.py) reads the https:// URLs below.
 
 sites:
   - name: parentvaccinetalk.org
