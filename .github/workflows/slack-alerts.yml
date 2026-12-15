@@ -1,0 +1,20 @@
+name: Slack Alerts
+
+# Posts down / back-up alerts to Slack when Upptime opens or closes an incident.
+on:
+  issues:
+    types: [opened, closed]
+
+permissions:
+  issues: read
+
+jobs:
+  alert:
+    if: contains(github.event.issue.labels.*.name, 'status')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/slack_alert.py
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.NOTIFICATION_SLACK_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
