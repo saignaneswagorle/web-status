@@ -15,7 +15,6 @@
 
 
 name: Uptime CI
-# schedule refresh
 on:
   schedule:
     - cron: "*/5 * * * *"
