@@ -2,7 +2,7 @@
 """SSL report (runs on the 1st and 15th of each month).
 
 Checks the certificate of every https:// site in .upptimerc.yml and posts one
-Slack message listing the certificates that expire within the next 60 days
+Slack message listing the certificates that expire within the next 30 days
 (or already have), soonest first.
 Without SLACK_WEBHOOK_URL set, it only prints the message.
 """
@@ -40,7 +40,7 @@ def expiry(host, port=443):
     return dt.datetime.strptime(" ".join(m.group(1).split()), "%b %d %H:%M:%S %Y %Z").date()
 
 
-def build_message(results, today, window_days=60):
+def build_message(results, today, window_days=30):
     """results: {host: expiry date or None}. Soonest expiry first."""
     cutoff = today + dt.timedelta(days=window_days)
     due = sorted((d, h) for h, d in results.items() if d and d <= cutoff)
