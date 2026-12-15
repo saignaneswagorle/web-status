@@ -2,8 +2,8 @@
 """SSL report (runs on the 1st and 15th of each month).
 
 Checks the certificate of every https:// site in .upptimerc.yml and posts one
-Slack message listing the certificates that expire within the next 30 days
-(or already have).
+Slack message listing the certificates that expire within the next 60 days
+(or already have), soonest first.
 Without SLACK_WEBHOOK_URL set, it only prints the message.
 """
 import datetime as dt
@@ -40,23 +40,24 @@ def expiry(host, port=443):
     return dt.datetime.strptime(" ".join(m.group(1).split()), "%b %d %H:%M:%S %Y %Z").date()
 
 
-def build_message(results, today, window_days=30):
-    """results: {host: expiry date or None}"""
+def build_message(results, today, window_days=60):
+    """results: {host: expiry date or None}. Soonest expiry first."""
     cutoff = today + dt.timedelta(days=window_days)
     due = sorted((d, h) for h, d in results.items() if d and d <= cutoff)
     unreadable = sorted(h for h, d in results.items() if d is None)
 
-    if due:
-        lines = [f":warning: SSL certificates expiring in the next {window_days} days ({len(due)}):"]
+    if not due:
+        lines = [f":white_check_mark: No SSL certs expiring in the next {window_days} days."]
+    else:
+        lines = [f":warning: SSL certs expiring in the next {window_days} days ({len(due)}):"]
         for d, h in due:
             days = (d - today).days
-            when = (f"expired {-days} days ago" if days < 0
-                    else "expires today" if days == 0 else f"{days} days left")
-            lines.append(f"• {h}: {d.strftime('%b')} {d.day}, {d.year} ({when})")
-    else:
-        lines = [f":white_check_mark: No SSL certificates expiring in the next {window_days} days."]
+            date = f"{d.strftime('%b')} {d.day}, {d.year}"
+            when = ("EXPIRED" if days < 0 else "expires TODAY" if days == 0
+                    else f"{days} day{'s' if days != 1 else ''}")
+            lines.append(f"• {h} – {date} ({when})")
     if unreadable:
-        lines.append(f"Could not read certificate: {', '.join(unreadable)}")
+        lines.append(f"Couldn't check: {', '.join(unreadable)}")
     return "\n".join(lines)
 
 
